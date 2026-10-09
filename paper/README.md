@@ -23,8 +23,7 @@ paper to become dishonest.
 ## Open before submission
 
 - [ ] Compile it. Nobody has.
-- [ ] Affiliation: currently "independent" with a personal email. Confirm this
-      is right rather than a Cornell affiliation.
+- [ ] Affiliation: confirm the one in the preamble is right.
 - [ ] Bibliography entries are hand-written from the related-work section and
       are incomplete: several lack venue, volume, or page numbers, and the
       ChatMusician and AnalysisGNN author lists are truncated. Pull proper
