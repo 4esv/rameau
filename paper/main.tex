@@ -29,14 +29,14 @@ set and bass. All 27{,}480 chords agree. Because no annotated corpus is
 redistributed, the benchmark carries a CC-BY-4.0 licence, unlike the
 non-commercial corpora that dominate this task. Scoring is exact match against
 deterministic gold, with no model judge. Evaluating six models zero-shot, we find
-that no model saturates even the easiest framing: the best exact match on chord
-symbols is 0.256, and models without inference-time reasoning collapse toward
-zero once chord symbols are withheld, while per-chord accuracy degrades far more
-gracefully than sequence-level exact match. A paired ablation shows the benchmark
+that, with inference-time reasoning disabled or low, no model saturates even the
+easiest framing: the best exact match on chord symbols is 0.256, and four of the
+six fall below 0.02 once chord symbols are replaced by spelled notes, while
+per-chord accuracy degrades far more gracefully than sequence-level exact match. A paired ablation shows the benchmark
 measures different capabilities depending on the decoding regime: with reasoning
 disabled it measures pattern recall, and with reasoning enabled it measures
 multi-step computation, with exact match rising from 0.000 to 0.740 for one model
-on the same items. Neither regime saturates it.
+on the same items. Neither regime reaches a perfect score.
 \end{abstract}
 
 \section{Introduction}
@@ -233,9 +233,10 @@ ability by an unquantified margin.}
 
 Three observations. First, no model saturates the easiest configuration: the
 best exact match where chord quality is given outright is 0.256. Second, the drop
-from \texttt{symbol\_to\_rn} to \texttt{notes\_to\_rn} is severe for models that
-do not reason at inference time --- Qwen3, DeepSeek, Kimi, and Llama all fall
-below 0.02 --- while the two that do degrade far more slowly. This is the
+from \texttt{symbol\_to\_rn} to \texttt{notes\_to\_rn} is severe for four of the
+six models --- Qwen3, DeepSeek, Kimi, and Llama all fall below 0.02 --- while
+gpt-oss-120b (reasoning low) and Claude Sonnet 5 (reasoning disabled) degrade
+more slowly. This is the
 signature of chord-symbol lookup: a model that recognises \texttt{Dm7} as a token
 and retrieves \texttt{ii7} has nothing to retrieve once the token is gone.
 Third, the gap between exact match and per-chord accuracy is large everywhere.
@@ -274,11 +275,14 @@ test split. Same prompts, same items.}
 \label{tab:reasoning}
 \end{table}
 
-The effect is large and consistent across every model and configuration. Kimi-K2.5
-moves from 0.000 to 0.740 on \texttt{notes\_to\_rn}; DeepSeek-V3.2 from 0.005 to
-0.770 on \texttt{pcset\_to\_rn}. With reasoning enabled, per-chord accuracy on the
-harder configurations reaches 0.89--0.98, so most of the remaining exact-match
-gap is cadence labelling and figured-bass detail rather than chord identification.
+Every model gains on exact match in every configuration, and by far the most on
+the three Roman-numeral ones. Kimi-K2.5 moves from 0.000 to 0.740 on
+\texttt{notes\_to\_rn}; DeepSeek-V3.2 from 0.005 to 0.770 on
+\texttt{pcset\_to\_rn}. With reasoning enabled, per-chord accuracy on
+\texttt{notes\_to\_rn} and \texttt{pcset\_to\_rn} reaches 0.89--0.98 for Kimi-K2.5,
+DeepSeek-V3.2, and Claude Sonnet 5. It stays at 0.74--0.75 for gpt-oss-120b,
+whose high-effort runs on those two configurations left 38 and 35 of 200 answers
+unparseable.
 
 We read this as a statement about what the benchmark measures rather than about
 which models are better. Without inference-time computation, the task is
@@ -334,26 +338,34 @@ friction that attaches to the standard corpora for this task.
 
 \begin{thebibliography}{99}
 \bibitem{chatmusician} R. Yuan et al. ChatMusician: Understanding and Generating
-Music Intrinsically with LLM. 2024. MusicTheoryBench.
+Music Intrinsically with LLM. arXiv:2402.16153, 2024.
 \bibitem{kruspe} A. Kruspe. Harmonic Reasoning in Large Language Models.
 arXiv:2409.05521, 2024.
-\bibitem{pond} T. Pond and I. Fujinaga. Teaching Large Language Models Music
-Theory. arXiv:2503.22853, 2025.
-\bibitem{augmentednet} G. Micchi, M. Gotham, M. Giraud. AugmentedNet: A Roman
-Numeral Analysis Network with Synthetic Training Examples and Additional Tonal
-Tasks. ISMIR, 2020.
+\bibitem{pond} L. Pond and I. Fujinaga. Teaching LLMs Music Theory with
+In-Context Learning and Chain-of-Thought Prompting: Pedagogical Strategies for
+Machines. In \emph{Proc. 17th International Conference on Computer Supported
+Music Education (CSME)}, 2025. arXiv:2503.22853.
+\bibitem{augmentednet} N. N\'apoles L\'opez, M. Gotham, and I. Fujinaga.
+AugmentedNet: A Roman Numeral Analysis Network with Synthetic Training Examples
+and Additional Tonal Tasks. In \emph{Proc. 22nd ISMIR}, pp. 404--411, 2021.
 \bibitem{rnagnn} E. Karystinaios and G. Widmer. Roman Numeral Analysis with Graph
-Neural Networks. ISMIR, 2023.
-\bibitem{analysisgnn} AnalysisGNN: Unified Music Analysis with Graph Neural
-Networks. arXiv:2509.06654, 2025.
-\bibitem{wir} M. Gotham et al. When in Rome: a meta-corpus for functional
-harmonic analysis. \url{https://github.com/MarkGotham/When-in-Rome}
-\bibitem{dilemmadata} Dilemmadata: On the Interoperability of Heterogeneous Roman
-Numeral Datasets. arXiv:2606.31595, 2026.
+Neural Networks: Onset-wise Predictions from Note-wise Features. In \emph{Proc.
+24th ISMIR}, pp. 597--604, 2023.
+\bibitem{analysisgnn} E. Karystinaios, J. Hentschel, M. Neuwirth, and G. Widmer.
+AnalysisGNN: Unified Music Analysis with Graph Neural Networks. In \emph{Proc.
+17th International Symposium on Computer Music Multidisciplinary Research
+(CMMR)}, 2025. arXiv:2509.06654.
+\bibitem{wir} M. Gotham, G. Micchi, N. N\'apoles L\'opez, and M. Sailor. When in
+Rome: A Meta-corpus of Functional Harmony. \emph{Transactions of the
+International Society for Music Information Retrieval}, 6(1):150--166, 2023.
+\bibitem{dilemmadata} J. Hentschel, E. Karystinaios, G. Widmer, and M. Neuwirth.
+Dilemmadata: On the Interoperability of Heterogeneous Roman Numeral Datasets. In
+\emph{Proc. Music Encoding Conference}, 2026. arXiv:2606.31595.
 \bibitem{dcml} DCML harmony annotation standard.
 \url{https://github.com/DCMLab/standards}
-\bibitem{music21} M. Cuthbert and C. Ariza. music21: A Toolkit for
-Computer-Aided Musicology and Symbolic Music Data. ISMIR, 2010.
+\bibitem{music21} M. S. Cuthbert and C. Ariza. music21: A Toolkit for
+Computer-Aided Musicology and Symbolic Music Data. In \emph{Proc. 11th ISMIR},
+pp. 637--642, 2010.
 \end{thebibliography}
 
 \end{document}
