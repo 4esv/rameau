@@ -22,12 +22,10 @@ paper to become dishonest.
 
 ## Open before submission
 
-- [ ] Compile it. Nobody has.
+- [x] Compile it: `tectonic paper/main.tex`.
 - [ ] Affiliation: confirm the one in the preamble is right.
-- [ ] Bibliography entries are hand-written from the related-work section and
-      are incomplete: several lack venue, volume, or page numbers, and the
-      ChatMusician and AnalysisGNN author lists are truncated. Pull proper
-      BibTeX from DBLP or the ACL Anthology.
+- [x] Bibliography checked against arXiv, Zenodo (ISMIR) and Crossref on
+      2026-12-24. ChatMusician stays "et al.".
 - [ ] Decide whether to run the missing Qwen3 Thinking-vs-Instruct pair before
       submitting, or leave it in Limitations as an acknowledged gap.
 - [ ] Consider a prompt-sensitivity run. It is the most likely reviewer

@@ -178,8 +178,9 @@ Raw predictions and per-run metadata are in `results/`.
 | Kimi-K2.5 | 0.142 (0.562) | 0.007 (0.399) | 0.009 (0.205) | 0.788 |
 | Llama-3.3-70B | 0.037 (0.466) | 0.004 (0.307) | 0.000 (0.194) | 0.471 |
 
-No model saturates the easiest config. Models that do not reason drop toward
-zero once the chord symbols disappear; the two that do degrade more slowly.
+No model saturates the easiest config. Four of the six drop below 0.02 once
+spelled notes replace the chord symbols; gpt-oss-120b (reasoning low) and Claude
+Sonnet 5 (reasoning disabled) degrade more slowly.
 Claude Sonnet 5 scores higher on pitch classes than on spelled notes, which
 suggests spelling rather than harmony is its bottleneck. The table cost about
 nine dollars in API credits.
@@ -197,10 +198,10 @@ on `notes_to_rn`:
 | gpt-oss-120b (low -> high) | 200 | 0.185 | 0.440 |
 
 The pattern holds on every config; full numbers are in `results/reasoning/`.
-With thinking enabled, per-chord accuracy reaches 0.89 to 0.98 on the hidden
-configs, so the remaining exact-match gap is mostly cadence and figure errors.
-Without thinking the benchmark measures pattern recall; with thinking it
-measures multi-step computation. Neither saturates it.
+With thinking enabled, per-chord accuracy on the hidden configs reaches 0.89 to
+0.98 for Kimi-K2.5, DeepSeek-V3.2 and Claude Sonnet 5, and 0.74 to 0.75 for
+gpt-oss-120b. Without thinking the benchmark measures pattern recall; with
+thinking it measures multi-step computation. Neither reaches a perfect score.
 
 ## Reproduce
 
@@ -223,7 +224,7 @@ uv run python -m harmony_dataset.export    # regenerates data/, README, VERIFY.m
   (Pond & Fujinaga, 2025): one RCM Level 6 exam in four encodings, with
   prompting strategies. Rameau frames the same progressions in each
   representation, so representation is the only variable.
-- Score-based Roman-numeral analysis (Micchi et al., AugmentedNet, AnalysisGNN):
+- Score-based Roman-numeral analysis (AugmentedNet, AnalysisGNN):
   specialist models trained on NC-licensed annotated corpora. Rameau targets
   text models and generates its own data, which is what keeps the license CC-BY.
 
