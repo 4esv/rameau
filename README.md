@@ -154,8 +154,8 @@ Gold is deterministic, so scoring is exact match. No LLM judge. The harness in
 `eval/` is stdlib-only and works against any OpenAI-compatible endpoint:
 
 ```bash
-python eval/run_model.py --config notes_to_rn --model <model> --out preds.jsonl
-python eval/score.py preds.jsonl --config notes_to_rn --split test
+python3 eval/run_model.py --config notes_to_rn --model <model> --out preds.jsonl
+python3 eval/score.py preds.jsonl --config notes_to_rn --split test
 ```
 
 Metrics for the RN configs: `exact` (numerals and cadence both correct),

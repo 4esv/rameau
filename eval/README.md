@@ -15,8 +15,8 @@ Gold is deterministic, so scoring is exact match. No LLM judge.
 ## Running
 
 ```bash
-python eval/run_model.py --config notes_to_rn --model <model> --out preds.jsonl
-python eval/score.py preds.jsonl --config notes_to_rn --split test
+python3 eval/run_model.py --config notes_to_rn --model <model> --out preds.jsonl
+python3 eval/score.py preds.jsonl --config notes_to_rn --split test
 ```
 
 Both scripts are stdlib-only. `run_model.py` speaks to any OpenAI-compatible
